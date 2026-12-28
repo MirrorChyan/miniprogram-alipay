@@ -39,21 +39,7 @@
       </view>
       <view class="card-content">
         <text class="card-title">CDK查询</text>
-        <text class="card-desc">手动查询更多平台的CDK</text>
-      </view>
-      <view class="card-arrow">➔</view>
-    </view>
-
-
-    <view class="function-card" onTap="onFeedback">
-      <view class="card-icon-wrapper">
-        <view class="card-icon">
-          <image src="/images/feedback.svg"></image>
-        </view>
-      </view>
-      <view class="card-content">
-        <text class="card-title">交流反馈</text>
-        <text class="card-desc">加入QQ群获取帮助</text>
+        <text class="card-desc">输入订单号查询CDK</text>
       </view>
       <view class="card-arrow">➔</view>
     </view>
@@ -123,50 +109,6 @@
             </view>
           </view>
         </scroll-view>
-      </view>
-    </view>
-  </view>
-
-  <!-- 反馈弹窗 -->
-  <view
-    class="popup-overlay feedback-popup {{showFeedback ? 'show' : 'hide'}}"
-    onTap="closeFeedback"
-  >
-    <view class="modern-feedback-popup" onTap="preventDefault">
-
-      <view class="feedback-popup-header">
-        <view class="feedback-icon-area">
-          <text class="feedback-icon">💬</text>
-        </view>
-        <text class="feedback-popup-title">问题反馈</text>
-        <view class="feedback-close-btn" onTap="closeFeedback">
-          <text class="close-icon">✕</text>
-        </view>
-      </view>
-
-
-      <view class="feedback-popup-body">
-        <view class="feedback-intro">
-          <view class="intro-icon">
-            <text class="intro-icon-text">🛠️</text>
-          </view>
-          <text class="intro-desc">如遇问题，欢迎加入QQ群反馈</text>
-        </view>
-
-        <view class="qq-info-card">
-          <view class="qq-header">
-            <text class="qq-title">QQ售后群</text>
-          </view>
-          <view class="qq-divider"></view>
-          <view class="qq-content">
-            <view class="qq-number-display">
-              <text class="qq-number-text">{{qqGroupNumber}}</text>
-            </view>
-            <button type="primary" onTap="copyQQ" class="copy-qq-btn">
-              复制
-            </button>
-          </view>
-        </view>
       </view>
     </view>
   </view>
