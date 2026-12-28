@@ -6,10 +6,6 @@ const baseApi = {
 
 export const API_BASE_URL = baseApi[my.isIDE ? 'test' : 'prod'] || baseApi.prod
 
-export const CONTACT = {
-  qqGroupNumber: '995458883'
-}
-
 export const ROUTES = {
   index: '/pages/index/index',
   orders: '/pages/orders/orders',

@@ -1,5 +1,5 @@
-import {CONTACT, ROUTES} from '../../config/config'
-import {getContactInfo, getOpenId, getAlipayOrderList} from "../../api/api";
+import {ROUTES} from '../../config/config'
+import {getOpenId, getAlipayOrderList} from "../../api/api";
 import {formatDate} from "../../utils/misc";
 
 interface OrderItem {
@@ -13,13 +13,10 @@ Page({
   data: {
     showOrderList: false,
     showGetKey: false,
-    showFeedback: false,
 
     orderList: [] as OrderItem[],
 
-    openid: '',
-
-    qqGroupNumber: CONTACT.qqGroupNumber
+    openid: ''
   },
 
   onLoad() {
@@ -133,27 +130,6 @@ Page({
     this.setData({showGetKey: false})
   },
 
-  async onFeedback() {
-    try {
-      const {data} = await getContactInfo()
-      const qq = data.data.QQGroup
-      this.setData({qqGroupNumber: qq})
-    } catch (e) {
-      console.log(e)
-    }
-    this.setData({showFeedback: true})
-  },
-
-  closeFeedback() {
-    this.setData({showFeedback: false})
-  },
-
-  onFeedbackVisibleChange(e: any) {
-    if (!e.detail.visible) {
-      this.closeFeedback();
-    }
-  },
-
   copyCDK(e: any) {
     const cdk = e.currentTarget.dataset.cdk
     my.setClipboard({
@@ -162,18 +138,6 @@ Page({
         my.showToast({
           type: 'success',
           content: '复制成功'
-        })
-      }
-    })
-  },
-
-  copyQQ() {
-    my.setClipboard({
-      text: this.data.qqGroupNumber,
-      success: () => {
-        my.showToast({
-          type: 'success',
-          content: '已复制'
         })
       }
     })
